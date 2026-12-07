@@ -66,3 +66,25 @@ t3_ml/
             ├── manage.py
             └── requirements.txt
 
+
+⚙️ Módulos y Funcionalidades
+Regresión Lineal — Tasador de Viviendas (ml_models/linear_regression/)
+
+Backend (FastAPI + Scikit-learn): Expone el estado del servicio (GET /) y la estimación de precios a partir del área en metros cuadrados (GET /predict y POST /predict), cargando el modelo serializado con joblib (linear_model.joblib).
+
+Frontend (Django): Renderiza la interfaz web para ingresar el área (m²), normaliza entradas con coma o punto decimal, consume la API de predicción y formatea los resultados en pesos colombianos (COP).
+
+Visión Artificial — Detección Facial (ml_models/computer_vision/)
+
+Entorno Web (MediaPipe Tasks Vision): Aplicación en index.html con acceso a cámara, renderizado en Canvas y detección facial en el navegador desplegada en Vercel.
+
+Entorno Local (OpenCV + Jupyter): Notebook main.ipynb con fundamentos de visión por computador, detección mediante haarcascade_frontalface_default.xml y pruebas sobre rostros.webp.
+
+Asistente Conversacional (ml_models/chabot/)
+
+Experimentación y flujo del chatbot en bot.ipynb con configuración local mediante variables de entorno en .env.
+
+Preparación de Datos (data_load/)
+
+Scripts y notebooks para carga, exploración, limpieza y preprocesamiento inicial de conjuntos de datos.
+
