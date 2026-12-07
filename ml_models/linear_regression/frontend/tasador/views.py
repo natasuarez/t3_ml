@@ -1,8 +1,12 @@
+import os
 import requests
 from django.shortcuts import render
 
 # URL de tu API en FastAPI (cámbiala si la despliegas en otro servidor)
-API_PREDICT_URL = "http://127.0.0.1:8000/predict"
+API_PREDICT_URL = os.getenv(
+    "API_PREDICT_URL",
+    "https://t3ml-rlbackend.up.railway.app/predict",
+)
 
 
 def _formatear_cop(valor: float) -> str:
