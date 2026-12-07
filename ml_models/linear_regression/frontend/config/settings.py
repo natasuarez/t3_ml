@@ -30,7 +30,10 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     't3ml-rlfrontend.up.railway.app',
 ]
-
+CSRF_TRUSTED_ORIGINS = [
+    "https://t3ml-rlfrontend.up.railway.app",
+    "https://*.up.railway.app",
+]
 # Application definition
 
 INSTALLED_APPS = [
