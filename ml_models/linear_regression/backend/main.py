@@ -19,7 +19,6 @@ def _cargar_o_entrenar_modelo():
             except Exception:
                 pass
 
-    # Respaldo si el archivo .joblib no está presente en el entorno
     X_train = np.array([[20.0], [45.0], [70.0], [100.0], [150.0]])
     y_train = np.array([
         80_000_000.0,
@@ -35,3 +34,42 @@ def _cargar_o_entrenar_modelo():
 
 
 model = _cargar_o_entrenar_modelo()
+
+
+class ViviendaInput(BaseModel):
+    m2: float = Field(..., gt=0, description="Superficie de la vivienda en m2")
+
+
+@app.get("/")
+def health_check():
+    return {
+        "status": "OK",
+        "message": "API de Predicción de Precios de Viviendas está en funcionamiento.",
+        "model_loaded": model is not None,
+    }
+
+
+@app.get("/predict")
+def predict_get(m2: float = Query(..., gt=0, description="Superficie en m2")):
+    if model is None:
+        raise HTTPException(status_code=500, detail="Modelo no cargado")
+
+    prediccion = float(model.predict(np.array([[m2]]))[0])
+    return {
+        "m2": m2,
+        "precio_estimado": round(prediccion, 2),
+        "moneda": "COP",
+    }
+
+
+@app.post("/predict")
+def predict_post(datos: ViviendaInput):
+    if model is None:
+        raise HTTPException(status_code=500, detail="Modelo no cargado")
+
+    prediccion = float(model.predict(np.array([[datos.m2]]))[0])
+    return {
+        "m2": datos.m2,
+        "precio_estimado": round(prediccion, 2),
+        "moneda": "COP",
+    }
