@@ -14,7 +14,7 @@
 | :--- | :--- | :--- | :--- |
 | **Frontend (Tasador Web)** | Django + Bootstrap + Docker | Railway | https://t3ml-rlfrontend.up.railway.app/ |
 | **Backend (API de Predicción)** | Python + FastAPI + Scikit-learn | Railway | https://t3ml-rlbackend.up.railway.app/ |
-| **Visión Artificial (Detección Facial)** | HTML5 + JS + MediaPipe Tasks Vision | Vercel |t3ml-computervision.vercel.app |
+| **Visión Artificial (Detección Facial)** | HTML5 + JS + MediaPipe Tasks Vision | Vercel | https://t3ml-computervision.vercel.app/ |
 
 ---
 
