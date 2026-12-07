@@ -12,8 +12,8 @@
 
 | Servicio / Módulo | Tecnología Principal | Plataforma | URL en Vivo |
 | :--- | :--- | :--- | :--- |
-| **Frontend (Tasador Web)** | Django + Bootstrap + Docker | Railway | https://t3ml-rlfrontend.up.railway.app |
-| **Backend (API de Predicción)** | Python + FastAPI + Scikit-learn | Railway | https://t3ml-rlbackend.up.railway.app |
+| **Frontend (Tasador Web)** | Django + Bootstrap + Docker | Railway | https://t3ml-rlfrontend.up.railway.app/ |
+| **Backend (API de Predicción)** | Python + FastAPI + Scikit-learn | Railway | https://t3ml-rlbackend.up.railway.app/ |
 | **Visión Artificial (Detección Facial)** | HTML5 + JS + MediaPipe Tasks Vision | Vercel | https://t3ml-computervision-git-main-natasuarezxx-5873s-projects.vercel.app |
 
 ---
